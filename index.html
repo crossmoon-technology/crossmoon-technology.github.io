@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio CrossMoon</title>
+<meta name="description" content="Portfólio da CrossMoon: sites, lojas virtuais e sistemas sob medida que colocamos no ar.">
+<link rel="icon" href="assets/crossmoon-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#06111f;
+    --navy-900:#0a1a2f;
+    --navy-800:#0e2442;
+    --navy-700:#16335a;
+    --cyan:#19c3f0;
+    --cyan-600:#0e9fd0;
+    --blue:#1565c8;
+    --ink:#0c1a2b;
+    --muted:#5b6b80;
+    --line:#e3e9f1;
+    --bg:#f5f8fc;
+    --card:#ffffff;
+    --radius:20px;
+    --shadow:0 18px 40px -18px rgba(10,26,47,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+  .accent{color:var(--cyan)}
+
+  /* ---------- Header ---------- */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(10,26,47,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:20px;letter-spacing:-.01em}
+  .brand img{width:38px;height:38px}
+  .brand span b{color:var(--cyan);font-weight:700}
+  .top nav{display:flex;gap:28px;font-size:14px;font-weight:500;color:#c9d6e6}
+  .top nav a:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:11px 20px;font-weight:600;font-size:14px;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
+  .btn-primary{background:var(--cyan);color:#04121f;box-shadow:0 8px 24px -10px rgba(25,195,240,.7)}
+  .btn-primary:hover{background:#3fd0f5;transform:translateY(-1px)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn svg{width:16px;height:16px}
+
+  /* ---------- Hero ---------- */
+  .hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(25,195,240,.22),transparent 60%),radial-gradient(800px 400px at 0% 120%,rgba(21,101,200,.35),transparent 60%),var(--navy-900);color:#fff;padding:84px 0 120px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#b8c8dc}
+  .eyebrow::after{content:"";width:40px;height:2px;background:var(--cyan)}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:18px 0 18px;max-width:780px}
+  .hero p.lead{font-size:clamp(16px,1.8vw,18px);color:#c3d1e3;max-width:600px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;max-width:860px}
+  .stat{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);border-radius:14px;padding:16px 18px}
+  .stat strong{display:block;font-size:28px;font-weight:800;color:#fff;letter-spacing:-.02em}
+  .stat span{font-size:13px;color:#a9bbd1}
+
+  /* ---------- Section heading ---------- */
+  .sec-head{text-align:center;margin:0 auto 36px;max-width:680px}
+  .sec-head .eyebrow{color:var(--navy-700)}
+  .sec-head .eyebrow::before{content:"";width:40px;height:2px;background:var(--cyan)}
+  .sec-head h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;line-height:1.15;margin-top:10px}
+  .sec-head p{color:var(--muted);margin-top:10px}
+
+  /* ---------- Filters ---------- */
+  .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:48px}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;cursor:pointer;transition:all .15s}
+  .chip:hover{border-color:var(--cyan)}
+  .chip[aria-pressed="true"]{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+
+  /* ---------- Cases ---------- */
+  .cases{display:flex;flex-direction:column;gap:40px;padding-bottom:96px}
+  .case{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px;box-shadow:0 1px 0 rgba(10,26,47,.03)}
+  .case.flip{grid-template-columns:1fr 1.25fr}
+  .case.flip .case-media{order:2}
+  .case[hidden]{display:none}
+
+  .case-num{font-size:13px;font-weight:700;color:var(--cyan-600);letter-spacing:.1em}
+  .case h3{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.02em;line-height:1.15;margin:6px 0 4px}
+  .case .seg{font-size:14px;color:var(--muted);font-weight:500}
+  .case p.desc{margin:18px 0 20px;color:#334457}
+  .feat{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+  .feat li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#24364b}
+  .feat li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;background:rgba(25,195,240,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e9fd0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:#eef3f9;color:var(--navy-700)}
+
+  /* Browser frame */
+  .frame{border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid #d9e2ee}
+  .frame-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#eef2f7;border-bottom:1px solid #dde4ee}
+  .frame-bar i{width:10px;height:10px;border-radius:50%;background:#d1d9e4}
+  .frame-bar i:nth-child(1){background:#ff6058}.frame-bar i:nth-child(2){background:#ffbd2e}.frame-bar i:nth-child(3){background:#28c941}
+  .frame-bar .url{margin-left:10px;flex:1;height:20px;border-radius:6px;background:#fff;font-size:11px;color:#7a8aa0;display:flex;align-items:center;padding:0 10px;overflow:hidden;white-space:nowrap}
+  .shot{position:relative;display:block;width:100%;aspect-ratio:16/11;overflow:hidden;cursor:zoom-in;border:0;padding:0;background:#f3f5f8}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;transition:object-position 7s ease-in-out}
+  .shot:hover img,.shot:focus-visible img{object-position:50% 100%;transition-duration:9s}
+  .shot:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px}
+  .shot .hint{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:6px;background:rgba(6,17,31,.82);color:#fff;font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;opacity:.95;transition:opacity .2s;pointer-events:none}
+  .shot:hover .hint{opacity:0}
+  .shot .hint svg{width:14px;height:14px}
+
+  /* Tabs between screens */
+  .screens{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .screens button{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+  .screens button[aria-selected="true"]{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+
+  /* Featured (Sugar Point, last) */
+  .case.featured{grid-template-columns:1fr;background:linear-gradient(160deg,#0e2442 0%,#0a1a2f 55%,#071425 100%);border:0;color:#fff;padding:44px;position:relative;overflow:hidden}
+  .case.featured::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(236,64,140,.35),transparent 65%)}
+  .case.featured::after{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(25,195,240,.25),transparent 65%)}
+  .case.featured > *{position:relative;z-index:1}
+  .featured .head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+  .featured .case-num{color:var(--cyan)}
+  .featured .seg{color:#a9bbd1}
+  .featured p.desc{color:#c9d6e6;margin-bottom:0}
+  .featured .feat li{color:#dbe6f3}
+  .featured .feat li::before{background-color:rgba(25,195,240,.18)}
+  .featured .tag{background:rgba(255,255,255,.08);color:#dbe6f3}
+  .featured .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ff7ab8;background:rgba(236,64,140,.16);border:1px solid rgba(236,64,140,.35);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .featured .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+  .featured .pair figure figcaption{margin-top:12px;font-size:14px;color:#a9bbd1}
+  .featured .pair figure figcaption b{color:#fff;font-weight:600}
+  .featured .frame{border-color:rgba(255,255,255,.08)}
+
+  /* ---------- Clients strip ---------- */
+  .clients{background:var(--navy-900);color:#fff;border-radius:28px;padding:44px 32px;text-align:center;margin-bottom:40px}
+  .clients h2{font-size:clamp(22px,2.8vw,30px);letter-spacing:-.02em}
+  .client-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+  .client-grid div{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);border-radius:14px;padding:16px 10px;font-weight:600;font-size:14px;color:#dbe6f3}
+
+  /* ---------- CTA ---------- */
+  .cta{display:grid;grid-template-columns:1.2fr 1fr auto;gap:28px;align-items:center;background:linear-gradient(120deg,var(--navy-800),var(--navy-900));color:#fff;border-radius:24px;padding:32px 36px;margin-bottom:72px}
+  .cta h2{font-size:clamp(20px,2.4vw,26px);line-height:1.25;letter-spacing:-.01em}
+  .cta p{color:#b8c8dc;font-size:15px;border-left:1px solid rgba(255,255,255,.15);padding-left:28px}
+
+  footer{background:var(--navy-950);color:#8ea2ba;font-size:13px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  footer .brand{font-size:17px}
+  footer .brand img{width:30px;height:30px}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{position:fixed;inset:0;z-index:50;background:rgba(4,10,20,.88);display:none;flex-direction:column}
+  .lightbox.open{display:flex}
+  .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;color:#fff;font-weight:600}
+  .lb-bar button{font:inherit;background:rgba(255,255,255,.1);border:0;color:#fff;width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:22px;line-height:1}
+  .lb-bar button:hover{background:rgba(255,255,255,.2)}
+  .lb-body{flex:1;overflow:auto;padding:0 16px 32px}
+  .lb-body img{margin:0 auto;width:min(1200px,100%);border-radius:10px;box-shadow:0 30px 60px -20px #000}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .top nav{display:none}
+    .case,.case.flip{grid-template-columns:1fr;gap:28px;padding:22px}
+    .case.flip .case-media{order:0}
+    .featured .head,.featured .pair{grid-template-columns:1fr}
+    .case.featured{padding:28px 22px}
+    .cta{grid-template-columns:1fr}
+    .cta p{border-left:0;padding-left:0}
+  }
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .top .btn span{display:none}
+    .hero{padding:56px 0 100px}
+    .shot{aspect-ratio:4/5}
+  }
+  @media (hover:none){
+    .shot .hint{opacity:.95!important}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .shot img{transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== CONTATO: troque os dois links abaixo pelos dados reais da CrossMoon ===== -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/crossmoon-logo.png" alt=""><span>Cross<b>Moon</b></span></a>
+    <nav aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-primary" href="https://wa.me/5521964324348" target="_blank" rel="noopener" data-contact>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+      <span>Fale Conosco</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Portfólio</span>
+    <h1>Projetos que tiramos do papel e <span class="accent">colocamos no ar</span></h1>
+    <p class="lead">Lojas virtuais, sites institucionais e experiências interativas feitas sob medida: cada projeto pensado para o negócio do cliente vender mais e ser encontrado.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projetos">Ver projetos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn btn-ghost" href="#contato">Quero um projeto assim</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>6</strong><span>projetos em destaque</span></div>
+      <div class="stat"><strong>3</strong><span>lojas virtuais</span></div>
+      <div class="stat"><strong>3</strong><span>marketplaces integrados</span></div>
+      <div class="stat"><strong>100%</strong><span>responsivo</span></div>
+    </div>
+  </div>
+</section>
+
+<main id="projetos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Nossos projetos</span>
+      <h2>Do bar da esquina ao <span class="accent">e-commerce integrado</span></h2>
+      <p>Passe o mouse sobre a tela para percorrer a página, ou clique para vê-la inteira.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar projetos">
+      <button class="chip" aria-pressed="true" data-filter="all">Todos</button>
+      <button class="chip" aria-pressed="false" data-filter="ecommerce">E-commerce</button>
+      <button class="chip" aria-pressed="false" data-filter="institucional">Sites institucionais</button>
+      <button class="chip" aria-pressed="false" data-filter="landing">Landing pages</button>
+    </div>
+
+    <div class="cases">
+
+      <!-- 01 · Bar do Geraldinho -->
+      <article class="case" data-cat="institucional">
+        <div class="case-media">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span class="url"></span></div>
+            <button class="shot" data-full="assets/bar-do-geraldinho.webp" data-title="Bar do Geraldinho">
+              <img src="assets/bar-do-geraldinho.webp" alt="Página inicial do site do Bar do Geraldinho" loading="lazy">
+              <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>Ver página inteira</span>
+            </button>
+          </div>
+        </div>
+        <div class="case-info">
+          <span class="case-num">01</span>
+          <h3>Bar do Geraldinho</h3>
+          <span class="seg">Bar e restaurante · Rio de Janeiro</span>
+          <p class="desc">Site institucional para um bar tradicional de samba e boa comida. A identidade do bar vira a identidade do site, e tudo que o cliente procura (cardápio, horário, como chegar e reservas) fica a um clique.</p>
+          <ul class="feat">
+            <li>Cardápio do dia em destaque e cardápio completo online</li>
+            <li>Pedidos, agenda de eventos e reserva de espaço para festas</li>
+            <li>Galeria de fotos, mapa integrado e atalhos para Instagram e WhatsApp</li>
+            <li>Espaço para divulgar parceiros, como a Sugar Point</li>
+          </ul>
+          <div class="tags"><span class="tag">Site institucional</span><span class="tag">Cardápio digital</span><span class="tag">Reservas</span><span class="tag">Google Maps</span></div>
+        </div>
+      </article>
+
+      <!-- 02 · Duel Nexus -->
+      <article class="case flip" data-cat="ecommerce">
+        <div class="case-media">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span class="url"></span></div>
+            <button class="shot" data-full="assets/duel-nexus.webp" data-title="Duel Nexus">
+              <img src="assets/duel-nexus.webp" alt="Página inicial da loja Duel Nexus" loading="lazy">
+              <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>Ver página inteira</span>
+            </button>
+          </div>
+        </div>
+        <div class="case-info">
+          <span class="case-num">02</span>
+          <h3>Duel Nexus</h3>
+          <span class="seg">Loja geek e gamer · games e card games</span>
+          <p class="desc">E-commerce completo para colecionadores de jogos e cartas. A loja centraliza o estoque e conversa com os marketplaces: um produto cadastrado uma vez aparece, com o preço e o saldo certos, em todos os canais.</p>
+          <ul class="feat">
+            <li>Sincronização de estoque, anúncios e preços com Shopee, Mercado Livre e OLX</li>
+            <li>Vitrines por categoria e marca, favoritos, ofertas e cupons</li>
+            <li>Aviso de “Resta 1 unid.” para peças únicas de coleção</li>
+            <li>Banners de campanha, como a Black Friday</li>
+          </ul>
+          <div class="tags"><span class="tag">E-commerce</span><span class="tag">PHP + Laravel</span><span class="tag">Integração com marketplaces</span></div>
+        </div>
+      </article>
+
+      <!-- 03 · Ricos Móveis -->
+      <article class="case" data-cat="ecommerce">
+        <div class="case-media">
+          <div class="screens" role="tablist" aria-label="Telas da Ricos Móveis">
+            <button role="tab" aria-selected="true" data-src="assets/ricos-moveis-home.webp" data-alt="Página inicial da Ricos Móveis">Página inicial</button>
+            <button role="tab" aria-selected="false" data-src="assets/ricos-moveis-produto.webp" data-alt="Página de produto da Ricos Móveis">Página de produto</button>
+          </div>
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span class="url"></span></div>
+            <button class="shot" data-full="assets/ricos-moveis-home.webp" data-title="Ricos Móveis">
+              <img src="assets/ricos-moveis-home.webp" alt="Página inicial da Ricos Móveis" loading="lazy">
+              <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>Ver página inteira</span>
+            </button>
+          </div>
+        </div>
+        <div class="case-info">
+          <span class="case-num">03</span>
+          <h3>Ricos Móveis &amp; Decorações</h3>
+          <span class="seg">Móveis e decoração · Parauapebas e Canaã dos Carajás (PA)</span>
+          <p class="desc">Loja virtual para uma rede de móveis que também vende projetos sob medida. As fotos de ambiente vendem o produto, e a página de produto responde as dúvidas de quem está prestes a comprar um móvel caro.</p>
+          <ul class="feat">
+            <li>Navegação por ambiente e por categoria, com “mais vendidos” em destaque</li>
+            <li>Produto com variação de cor, parcelamento, cálculo de frete por CEP e ficha técnica</li>
+            <li>“Compre junto” para montar a coleção do quarto inteiro</li>
+            <li>Avaliações com nota, fotos dos clientes e filtros</li>
+            <li>Pedido de orçamento para projetos personalizados</li>
+          </ul>
+          <div class="tags"><span class="tag">E-commerce</span><span class="tag">Frete por CEP</span><span class="tag">Avaliações</span><span class="tag">Orçamentos</span></div>
+        </div>
+      </article>
+
+      <!-- 04 · Ella Gabriella Tattoo -->
+      <article class="case flip" data-cat="landing">
+        <div class="case-media">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span class="url"></span></div>
+            <button class="shot" data-full="assets/ella-gabriella-tattoo.jpg" data-title="Ella Gabriella Tattoo">
+              <img src="assets/ella-gabriella-tattoo.jpg" alt="Landing page da Ella Gabriella Tattoo" loading="lazy">
+              <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>Ver página inteira</span>
+            </button>
+          </div>
+        </div>
+        <div class="case-info">
+          <span class="case-num">04</span>
+          <h3>Ella Gabriella Tattoo</h3>
+          <span class="seg">Estúdio de tatuagem · especialista em Fine Line</span>
+          <p class="desc">Landing page para uma tatuadora que atende mulheres. O visual delicado acompanha o traço do trabalho dela, e cada seção leva para o agendamento.</p>
+          <ul class="feat">
+            <li>Portfólio de tatuagens e apresentação da artista</li>
+            <li>Serviços com duração estimada e botão de agendamento em cada um</li>
+            <li>Atendimento direto pelo WhatsApp, com botão flutuante</li>
+          </ul>
+          <div class="tags"><span class="tag">Landing page</span><span class="tag">Agendamento</span><span class="tag">WhatsApp</span></div>
+        </div>
+      </article>
+
+      <!-- 05 · CrossMoon -->
+      <article class="case" data-cat="institucional">
+        <div class="case-media">
+          <div class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i><span class="url"></span></div>
+            <button class="shot" data-full="assets/crossmoon-site.webp" data-title="CrossMoon">
+              <img src="assets/crossmoon-site.webp" alt="Site institucional da CrossMoon" loading="lazy">
+              <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>Ver página inteira</span>
+            </button>
+          </div>
+        </div>
+        <div class="case-info">
+          <span class="case-num">05</span>
+          <h3>CrossMoon</h3>
+          <span class="seg">Nosso próprio site · desenvolvimento de software</span>
+          <p class="desc">O site institucional da CrossMoon, feito com o mesmo cuidado que dedicamos aos clientes: mostra o que fazemos, como trabalhamos e quem já confia na gente.</p>
+          <ul class="feat">
+            <li>Serviços apresentados por área: sistemas, e-commerce, nuvem e integrações</li>
+            <li>Linha do tempo ilustrada do processo, da descoberta ao crescimento</li>
+            <li>Vitrine de clientes e chamada direta para falar com um especialista</li>
+          </ul>
+          <div class="tags"><span class="tag">Site institucional</span><span class="tag">Identidade visual</span></div>
+        </div>
+      </article>
+
+      <!-- 06 · Sugar Point (por último, em destaque) -->
+      <article class="case featured" data-cat="ecommerce">
+        <div class="head">
+          <div>
+            <span class="badge">Projeto em destaque</span><br>
+            <span class="case-num">06</span>
+            <h3>Sugar Point</h3>
+            <span class="seg">Trufas artesanais · loja virtual com doce personalizado</span>
+            <p class="desc">Loja virtual para uma marca de trufas artesanais, com uma peça que nenhuma loja comum tem: o “Monte seu Doce”, onde o cliente escolhe cada camada da trufa e vê o resultado em 3D antes de pedir.</p>
+          </div>
+          <div>
+            <ul class="feat">
+              <li>Configurador 3D: chocolate por fora, recheio, adicional, detalhe por cima e forminha</li>
+              <li>Prévia que gira com o arraste, com vista por fora e por dentro</li>
+              <li>Preço dos adicionais calculado na hora e pedido mínimo controlado</li>
+              <li>Pedido enviado pronto pelo WhatsApp</li>
+              <li>Catálogo, kits para presente, encomendas para eventos e trufa do dia</li>
+            </ul>
+            <div class="tags"><span class="tag">E-commerce</span><span class="tag">Configurador 3D</span><span class="tag">Pedido via WhatsApp</span></div>
+          </div>
+        </div>
+        <div class="pair">
+          <figure>
+            <div class="frame">
+              <div class="frame-bar"><i></i><i></i><i></i><span class="url"></span></div>
+              <button class="shot" data-full="assets/sugar-point-home.webp" data-title="Sugar Point · Página inicial">
+                <img src="assets/sugar-point-home.webp" alt="Página inicial da Sugar Point" loading="lazy">
+                <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>Ver página inteira</span>
+              </button>
+            </div>
+            <figcaption><b>Página inicial:</b> sabores, kits e trufa do dia</figcaption>
+          </figure>
+          <figure>
+            <div class="frame">
+              <div class="frame-bar"><i></i><i></i><i></i><span class="url"></span></div>
+              <button class="shot" data-full="assets/sugar-point-monte-seu-doce.webp" data-title="Sugar Point · Monte seu Doce">
+                <img src="assets/sugar-point-monte-seu-doce.webp" alt="Configurador Monte seu Doce da Sugar Point" loading="lazy">
+                <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>Ver página inteira</span>
+              </button>
+            </div>
+            <figcaption><b>Monte seu Doce:</b> a trufa montada em 3D, camada por camada</figcaption>
+          </figure>
+        </div>
+      </article>
+
+    </div>
+
+    <section class="clients" id="clientes">
+      <span class="eyebrow" style="color:#b8c8dc">Nossos clientes</span>
+      <h2 style="margin-top:8px">Empresas que <span class="accent">confiam</span> na CrossMoon</h2>
+      <div class="client-grid">
+        <div>Bar do Geraldinho</div><div>Duel Nexus</div><div>Ricos Móveis</div><div>Ella Gabriella Tattoo</div>
+        <div>Sugar Point</div><div>DraftCards</div><div>Tracefy</div><div>Request Lab</div><div>Palhas em Movimento</div>
+      </div>
+    </section>
+
+    <section class="cta" id="contato">
+      <h2>Vamos construir juntos a <span class="accent">próxima etapa</span> do seu negócio?</h2>
+      <p>Conte-nos sobre o seu desafio e descubra como a CrossMoon pode ajudar.</p>
+      <a class="btn btn-primary" href="https://wa.me/5521964324348" target="_blank" rel="noopener" data-contact>Fale com um especialista
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/crossmoon-logo.png" alt=""><span>Cross<b>Moon</b></span></a>
+    <span>© 2026 CrossMoon · CNPJ 38.076.473/0001-45</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lb-bar"><span id="lb-title"></span><button type="button" id="lb-close" aria-label="Fechar">×</button></div>
+  <div class="lb-body"><img id="lb-img" alt=""></div>
+</div>
+
+<script>
+  // Filtros
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
+    const f = chip.dataset.filter;
+    document.querySelectorAll('.case').forEach(c => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
+  }));
+
+  // Abas de tela (projetos com mais de uma página)
+  document.querySelectorAll('.screens').forEach(tabs => {
+    const shot = tabs.parentElement.querySelector('.shot');
+    tabs.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+      tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b === btn));
+      const img = shot.querySelector('img');
+      img.src = btn.dataset.src; img.alt = btn.dataset.alt;
+      shot.dataset.full = btn.dataset.src;
+    }));
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbTitle = document.getElementById('lb-title');
+  let lastFocus = null;
+  document.querySelectorAll('.shot').forEach(s => s.addEventListener('click', () => {
+    lastFocus = s;
+    lbImg.src = s.dataset.full; lbImg.alt = s.querySelector('img').alt;
+    lbTitle.textContent = s.dataset.title;
+    lb.classList.add('open'); document.body.style.overflow = 'hidden';
+    lb.querySelector('.lb-body').scrollTop = 0;
+    document.getElementById('lb-close').focus();
+  }));
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
+  document.getElementById('lb-close').addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-body')) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+</script>
+</body>
+</html>
